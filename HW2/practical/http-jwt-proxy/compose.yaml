@@ -1,0 +1,31 @@
+services:
+  proxy:
+    build: .
+    ports:
+      - "80:8080"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      APP_USER: ${APP_USER:?Set APP_USER in .env}
+      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD in .env}
+      BACKEND_URL: http://legacy:8081
+    depends_on:
+      - legacy
+    networks:
+      - public
+      - internal
+    restart: unless-stopped
+
+  legacy:
+    image: ghcr.io/mccutchen/go-httpbin:latest
+    environment:
+      PORT: "8081"
+    expose:
+      - "8081"
+    networks:
+      - internal
+    restart: unless-stopped
+
+networks:
+  public:
+  internal:
+    internal: true
