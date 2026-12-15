@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP Monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap row">
+      <h1 class="brand"><span aria-hidden="true">~/</span> HTTP Monitor</h1>
+      <div id="account" class="actions" hidden><span id="who"></span><button id="logout" class="link">Log out</button></div>
+    </div>
+  </header>
+  <main>
+    <section id="access" aria-labelledby="access-title">
+      <div class="auth-page">
+        <h2 id="access-title">Sign in</h2>
+        <p id="access-hint" hidden>Use 3–32 letters, digits or underscores and an 8–64 character password.</p>
+        <form id="auth">
+          <label>Username<input id="username" autocomplete="username" required pattern="[a-zA-Z0-9_]{3,32}" title="Use 3–32 letters, digits or underscores." spellcheck="false"></label>
+          <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+          <button id="auth-submit" class="primary">Sign in</button>
+        </form>
+        <p id="auth-msg" role="status"></p>
+        <div class="switch"><span id="switch-hint">New here?</span> <button class="link" id="switch">Register</button></div>
+      </div>
+    </section>
+    <section id="dashboard" hidden aria-labelledby="register-title">
+      <div class="row heading">
+        <div><h2 id="register-title">Monitored websites</h2><p>Manage addresses and review their monitoring results.</p></div>
+        <div class="actions"><button id="refresh">Refresh</button><button id="add" class="primary">+ Add website</button></div>
+      </div>
+      <div class="row table-title"><h3>Your websites <span id="table-count"></span></h3><span id="count"></span></div>
+      <div class="table-wrap">
+        <table aria-label="Your websites">
+          <thead><tr><th>Address</th><th>Status</th><th>HTTP</th><th>Interval</th><th>Failures / limit</th><th>Last check (UTC)</th><th>View</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <div id="summary" class="summary" aria-label="Status summary"></div>
+      <p id="list-msg" role="status"></p>
+      <form id="editor" class="sheet" hidden>
+        <h3 id="editor-title"></h3>
+        <fieldset id="fields"><label>Website URL<input id="url" type="url" required placeholder="https://example.com/health"></label>
+        <div class="form-row"><label>Interval (30–300 seconds)<input id="interval" type="number" min="30" max="300" step="1" required></label>
+        <label>Failure threshold (0–100)<input id="threshold" type="number" min="0" max="100" step="1" required></label></div>
+        <div class="actions"><button class="primary" id="save">Save</button><button id="cancel" type="button">Cancel</button></div></fieldset>
+        <p id="edit-msg" role="status"></p>
+      </form>
+      <section id="receipt" class="sheet" hidden aria-label="Server response" aria-live="polite"></section>
+      <section class="inspection" aria-labelledby="inspect-title">
+        <div class="row"><div><h3 id="inspect-title" tabindex="-1">Website details</h3><div id="subject"></div></div><button id="inspect-edit" hidden>Edit settings</button></div>
+        <p id="pick">Select View beside a website to see its monitoring settings, daily statistics and alert history.</p>
+        <div id="details" hidden>
+          <section><h3>Daily statistics</h3><form id="day-form"><label>Date (UTC)<input id="day" type="date" required></label><button id="load">Apply</button></form>
+          <div id="stats" role="status"></div></section>
+          <section><div class="row"><h3>Alert history</h3><button id="retry">Refresh alerts</button></div><div id="alerts" role="status"></div></section>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer>Internet Engineering / Homework 3</footer>
+</body>
+</html>
